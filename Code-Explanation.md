@@ -12,6 +12,28 @@ All code relating to the bootloader is located in the [boot directory](https://g
 
 The boot code is the entry point of the operating system. The first file that is executed is boot/MBR.asm. This file is the [Master Boot Records](https://wiki.osdev.org/MBR_(x86)) (MBR) of the operating system. The MBR will relocate itself to 0x0600 in the Random Access Memory (RAM) and loads the [Volume Boot Records](https://wiki.osdev.org/Volume_Boot_Record) (VBR). The VBR is located in boot/VBR.asm and contains the operating system's [BIOS Parameter Block ](https://wiki.osdev.org/FAT#BPB_.28BIOS_Parameter_Block.29) (BPB) along with code to read the kernel of the filesystem. The rest of the boot code is still in development.
 
+### [MBR](https://wiki.osdev.org/MBR_(x86))
+
+The [MBR](https://wiki.osdev.org/MBR_(x86)) contains the [partition table](https://wiki.osdev.org/Partition_Table) for the drive. Unless otherwise changed (by an external partition editor), only the first partition (also known as the primary partition) is bootable and covers the remaining space on the drive. All other partition entries are unused in the [partition table](https://wiki.osdev.org/Partition_Table).The primary partition does not cover the final sector on the final track of the second side nor the first sector on the drive (which is used by the [MBR](https://wiki.osdev.org/MBR_(x86))). The [MBR](https://wiki.osdev.org/MBR_(x86)) also passes the address of the active partition table entry in the partition table and the boot drive number to the [VBR](https://wiki.osdev.org/Volume_Boot_Record), which is intended to be finally passed to the kernel. 
+
+### [VBR](https://wiki.osdev.org/Volume_Boot_Record) 
+
+The [VBR](https://wiki.osdev.org/Volume_Boot_Record) contains the BPB which specifies information regarding the filesystem. The primary partition is formatted as a [FAT12 filesystem](https://wiki.osdev.org/FAT#FAT_12) with an "ALEEMOS" OEM identifier. The filesystem has the following specifications:
+* 512 bytes per sector
+* 1 sector per cluster
+* 4 reserved sectors (1 for the VBR and 3 for the rest of the bootloader)
+* 2 File Allocation Tables (FATs)
+* 224 root entries (each entry is 32 bytes long meaning that there are 14 sectors in the root directory)
+* 2874 sectors
+* 3.5in 1.44M 80 track with 18 sectors each double sided floppy
+* 9 sectors per FAT (18 in total)
+* 1 hidden sector (which belongs to the MBR, the final sector of the floppy is ignored because some floppies fail when trying to access it)
+* Volume ID of 41
+* Volume label set to "ALEEMOS"
+
+
+
+
 ## Kernel Code
 
 The kernel code is still in development.
