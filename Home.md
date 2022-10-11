@@ -4,9 +4,9 @@
 
 The AleemOS is a hobby OS with the future goal of being able to execute an ELF file from a FAT12 filesystem. The operating system (OS) is still in development and is not currently capable of doing much. The AleemOS code is divided into 3 parts:
 
-1. Boot Code
-2. Kernel Code
-3. Driver Code
+1. [Boot Code](https://github.com/mebrahimaleem/AleemOS/wiki/Code-Explanation#boot-code)
+2. [Kernel Code](https://github.com/mebrahimaleem/AleemOS/wiki/Code-Explanation#kernel-code)
+3. [Driver Code](https://github.com/mebrahimaleem/AleemOS/wiki/Code-Explanation#driver-code)
 
 Each part of code has their own directory, respectively named [boot](https://github.com/mebrahimaleem/AleemOS/tree/main/boot), kernel, and driver. Each part has a designated role in the function of the OS.
 
