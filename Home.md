@@ -1,7 +1,5 @@
 # AleemOS Wiki
 
-This page has information regarding what is AleemOS, how to run it, and how to understand the code.
-
 ## Introduction
 
 The AleemOS is a hobby OS with the future goal of being able to execute an ELF file from a FAT12 filesystem. The operating system (OS) is still in development and is not currently capable of doing much. The AleemOS code is divided into 3 parts:
