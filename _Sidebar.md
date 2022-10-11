@@ -1,3 +1,3 @@
-## [AleemOS Wiki](https://github.com/mebrahimaleem/AleemOS/wiki/AleemOS-Wiki)
+## [AleemOS Wiki](https://github.com/mebrahimaleem/AleemOS/wiki)
 
 ## [Code Explanation](https://github.com/mebrahimaleem/AleemOS/wiki/Code-Explanation)
