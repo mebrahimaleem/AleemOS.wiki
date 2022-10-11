@@ -12,7 +12,7 @@ The AleemOS is a hobby OS with the future goal of being able to execute an ELF f
 
 Each part of code has their own directory, respectively named [boot](https://github.com/mebrahimaleem/AleemOS/tree/main/boot), kernel, and driver. Each part has a designated role in the function of the OS.
 
-### Running The Operating System
+## Running The Operating System
 
 The OS can be built using the [Makefile](https://wiki.osdev.org/Makefile)'s recipe 'os' which will produce a flat binary file named build/os.img. Build the OS by running `make os` (Assuming you have [make](https://www.gnu.org/software/make/#download) installed). You can run the OS by:
 * Copying build/os.img to a floppy or USB flash drive and configuring your devices BIOS to boot from another drive
