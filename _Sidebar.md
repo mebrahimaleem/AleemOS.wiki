@@ -1,4 +1,4 @@
-# All Wiki Pages
+# AleemOS Wiki Pages
 
 ### [AleemOS Wiki](https://github.com/mebrahimaleem/AleemOS/wiki)
 
