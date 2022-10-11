@@ -1,3 +1,5 @@
-## [AleemOS Wiki](https://github.com/mebrahimaleem/AleemOS/wiki)
+# All Wiki Pages
 
-## [Code Explanation](https://github.com/mebrahimaleem/AleemOS/wiki/Code-Explanation)
+### [AleemOS Wiki](https://github.com/mebrahimaleem/AleemOS/wiki)
+
+### [Code Explanation](https://github.com/mebrahimaleem/AleemOS/wiki/Code-Explanation)
