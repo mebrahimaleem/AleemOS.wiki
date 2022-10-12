@@ -10,7 +10,7 @@ The AleemOS is a hobby OS with the future goal of being able to execute an ELF f
 
 > For more information on the different parts of the OS, see the [code explanation](https://github.com/mebrahimaleem/AleemOS/wiki/Code-Explanation)
 
-Each part of code has their own directory, respectively named [boot](https://github.com/mebrahimaleem/AleemOS/tree/main/boot), kernel, and driver. Each part has a designated role in the function of the OS.
+Each part of code has their own directory, respectively named [boot/](https://github.com/mebrahimaleem/AleemOS/tree/main/boot), kernel/, and driver/. Each part has a designated role in the function of the OS.
 
 ## Running The Operating System
 
