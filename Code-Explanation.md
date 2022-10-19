@@ -43,7 +43,7 @@ The [VBR](https://wiki.osdev.org/Volume_Boot_Record) contains the BPB which spec
 * Volume ID of 41
 * Volume label set to "ALEEMOS"
 
-The [VBR](https://wiki.osdev.org/Volume_Boot_Record) searches the filesystem for a file names BOOT.BIN and copies it to the RAM at address 0xB000. The VBR finally jumps to the remaining boot code, which will load the kernel.
+The [VBR](https://wiki.osdev.org/Volume_Boot_Record) searches the filesystem for a file names BOOT.BIN and copies it to the RAM at address 0xAC00. The VBR finally jumps to the remaining boot code, which will load the kernel.
 
 ### [Boot.asm](https://github.com/mebrahimaleem/AleemOS/blob/main/boot/boot.asm)
 
