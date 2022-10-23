@@ -22,7 +22,7 @@ Some files in the [boot directory](https://github.com/mebrahimaleem/AleemOS/tree
 * [FAT.asm](https://github.com/mebrahimaleem/AleemOS/blob/main/boot/FAT.asm)
 * [rdir.asm](https://github.com/mebrahimaleem/AleemOS/blob/main/boot/rdir.asm)
 
-The boot code is the entry point of the operating system. The first file that is executed is boot/MBR.asm. This file is the [Master Boot Records](https://wiki.osdev.org/MBR_(x86)) (MBR) of the operating system. The MBR will relocate itself to 0x0600 in the Random Access Memory (RAM) and loads the [Volume Boot Records](https://wiki.osdev.org/Volume_Boot_Record) (VBR). The VBR is located in boot/VBR.asm and contains the operating system's [BIOS Parameter Block ](https://wiki.osdev.org/FAT#BPB_.28BIOS_Parameter_Block.29) (BPB) along with code to read the remaining bootloader from the filesystem. The rest of the boot code is still in development.
+The boot code is the entry point of the operating system. The first file that is executed is boot/MBR.asm. This file is the [Master Boot Records](https://wiki.osdev.org/MBR_(x86)) (MBR) of the operating system. The MBR will relocate itself to 0x0600 in the Random Access Memory (RAM) and loads the [Volume Boot Records](https://wiki.osdev.org/Volume_Boot_Record) (VBR). The VBR is located in boot/VBR.asm and contains the operating system's [BIOS Parameter Block ](https://wiki.osdev.org/FAT#BPB_.28BIOS_Parameter_Block.29) (BPB) along with code to read the remaining bootloader from the filesystem.
 
 ### [MBR](https://wiki.osdev.org/MBR_(x86))
 
@@ -47,13 +47,41 @@ The [VBR](https://wiki.osdev.org/Volume_Boot_Record) searches the filesystem for
 
 ### [Boot.asm](https://github.com/mebrahimaleem/AleemOS/blob/main/boot/boot.asm)
 
-The code in this file is meant to enter [protected mode](https://wiki.osdev.org/Protected_Mode) and load the kernel. The code is still in development.
+The code in this file is meant to enter [protected mode (PM)](https://wiki.osdev.org/Protected_Mode) and load the kernel. The kernel is loaded by using the FAT12 filesystem reader implemented in the [VBR](https://wiki.osdev.org/Volume_Boot_Record). Most of the code is spent preparing to enter [protected mode](https://wiki.osdev.org/Protected_Mode), and creating important system data-structures. These data-structures include:
+* [The Global Descriptor Table (GDT)](https://wiki.osdev.org/Global_Descriptor_Table)
+* [The Local Descriptor Table (LDT)](https://wiki.osdev.org/Local_Descriptor_Table)
+* [The Task State Segment (TSS)](https://wiki.osdev.org/Task_State_Segment)
+* [The Interrupt Descriptor Table (IDT)](https://wiki.osdev.org/Interrupt_Descriptor_Table)
+
+The [GDT](https://wiki.osdev.org/Global_Descriptor_Table) provides information on which parts of the RAM can be read, written, and executed, the [TSS](https://wiki.osdev.org/Task_State_Segment), and the [LDT](https://wiki.osdev.org/Local_Descriptor_Table). The [LDT](https://wiki.osdev.org/Local_Descriptor_Table) provides information on what parts of memory can be accessed by each. The [TSS](https://wiki.osdev.org/Task_State_Segment) provides information on switching tasks. AleemOS will have three different tasks, the first is the kernel which has the highest privilege level, the second is the default application, which will allow the user to select another application to run. The default application will hold similar privileges to the kernel. The final task is the userland task, which is a very limited task with little access to the RAM, [input/output (IO) Ports](https://wiki.osdev.org/I/O_Ports), and must use [system calls](https://wiki.osdev.org/System_Calls) to access video memory, the disk, and other important locations. The boot loader also remaps the [Programable Interrupt Controller (PIC)](https://wiki.osdev.org/8259_PIC) to different [interrupt](https://wiki.osdev.org/Interrupts) vectors. There are 48 [interrupts](https://wiki.osdev.org/Interrupts) used by the hardware. 32 are reserved by Intel, and are [exceptions](https://wiki.osdev.org/Exceptions) that are raised by the code. The remaining are raised by the [PIC](https://wiki.osdev.org/8259_PIC).
+
+Each entry in the [IDT](https://wiki.osdev.org/Interrupt_Descriptor_Table) is an [interrupt gate](https://wiki.osdev.org/Interrupt_Descriptor_Table#Gate_Types), and corresponds to an [Interrupt Service Routine (ISR)](https://wiki.osdev.org/Interrupt_Service_Routines), most which just suspend to program, but some have different behaviors.
+
+Once all the system data-structures are set up, and the program enters PM by loading the system tables and setting the segment registers, the boot code passes control over to the kernel.
 
 
 
-## Kernel Code
+## [Kernel Code](https://github.com/mebrahimaleem/AleemOS/tree/main/kernel)
 
-The kernel code is still in development.
+Just like the boot code, the kernel code has it's own directory, [/kernel](https://github.com/mebrahimaleem/AleemOS/tree/main/kernel), and is broken into many different program files. The recommended order for reading the files is:
+1. [kernel/kentry.asm](https://github.com/mebrahimaleem/AleemOS/blob/main/kernel/kentry.asm)
+2. [kernel/kernel.c](https://github.com/mebrahimaleem/AleemOS/blob/main/kernel/kernel.c)
+
+All other files in the kernel directory have implementations (or declarations) of useful methods for the kernel to use. These files are:
+* [kernel/basicio.h](https://github.com/mebrahimaleem/AleemOS/blob/main/kernel/basicio.h)
+* [kernel/basicio.c](https://github.com/mebrahimaleem/AleemOS/blob/main/kernel/basicio.c)
+
+The rest of the kernel code is still in development.
+
+### [kentry.asm](https://github.com/mebrahimaleem/AleemOS/blob/main/kernel/kentry.asm)
+This is the entry point for the kernel. This file is written in assembly, and saves important information passed by the bootloader into variables. Finally, [kentry.asm](https://github.com/mebrahimaleem/AleemOS/blob/main/kernel/kentry.asm) jumps to the kernel(void) function in kernel.c.
+
+### [kernel.c](https://github.com/mebrahimaleem/AleemOS/blob/main/kernel/kernel.c)
+This file is still in development.
+
+### [kernel/basicio.h](https://github.com/mebrahimaleem/AleemOS/blob/main/kernel/basicio.h) & [kernel/basicio.c](https://github.com/mebrahimaleem/AleemOS/blob/main/kernel/basicio.c)
+These two files have implementations for basic IO interactions with the [VGA](https://wiki.osdev.org/VGA_Hardware).
+
 
 ## Driver Code
 
