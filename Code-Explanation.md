@@ -18,10 +18,6 @@ All code relating to the bootloader is located in the [boot directory](https://g
 2. [boot/VBR.asm](https://github.com/mebrahimaleem/AleemOS/blob/main/boot/VBR.asm)
 3. [boot/boot.asm](https://github.com/mebrahimaleem/AleemOS/blob/main/boot/boot.asm)
 
-Some files in the [boot directory](https://github.com/mebrahimaleem/AleemOS/tree/main/boot) are part of the filesystem, and only contains data (no code). These files are:
-* [FAT.asm](https://github.com/mebrahimaleem/AleemOS/blob/main/boot/FAT.asm)
-* [rdir.asm](https://github.com/mebrahimaleem/AleemOS/blob/main/boot/rdir.asm)
-
 The boot code is the entry point of the operating system. The first file that is executed is boot/MBR.asm. This file is the [Master Boot Records](https://wiki.osdev.org/MBR_(x86)) (MBR) of the operating system. The MBR will relocate itself to 0x0600 in the Random Access Memory (RAM) and loads the [Volume Boot Records](https://wiki.osdev.org/Volume_Boot_Record) (VBR). The VBR is located in boot/VBR.asm and contains the operating system's [BIOS Parameter Block ](https://wiki.osdev.org/FAT#BPB_.28BIOS_Parameter_Block.29) (BPB) along with code to read the remaining bootloader from the filesystem.
 
 ### [MBR](https://wiki.osdev.org/MBR_(x86))
@@ -52,8 +48,9 @@ The code in this file is meant to enter [protected mode (PM)](https://wiki.osdev
 * [The Local Descriptor Table (LDT)](https://wiki.osdev.org/Local_Descriptor_Table)
 * [The Task State Segment (TSS)](https://wiki.osdev.org/Task_State_Segment)
 * [The Interrupt Descriptor Table (IDT)](https://wiki.osdev.org/Interrupt_Descriptor_Table)
+* [The Page Directory & Page Table (PD & PT)](https://wiki.osdev.org/Page_Tables)
 
-The [GDT](https://wiki.osdev.org/Global_Descriptor_Table) provides information on which parts of the RAM can be read, written, and executed, the [TSS](https://wiki.osdev.org/Task_State_Segment), and the [LDT](https://wiki.osdev.org/Local_Descriptor_Table). The [LDT](https://wiki.osdev.org/Local_Descriptor_Table) provides information on what parts of memory can be accessed by each. The [TSS](https://wiki.osdev.org/Task_State_Segment) provides information on switching tasks. AleemOS will have two different tasks, the first is the kernel which has the highest privilege level. The second task is the userland task, which is a very limited task with little access to the RAM, [input/output (IO) Ports](https://wiki.osdev.org/I/O_Ports), and must use [system calls](https://wiki.osdev.org/System_Calls) to access video memory, the disk, and other important locations. The boot loader also remaps the [Programable Interrupt Controller (PIC)](https://wiki.osdev.org/8259_PIC) to different [interrupt](https://wiki.osdev.org/Interrupts) vectors. There are 48 [interrupts](https://wiki.osdev.org/Interrupts) used by the hardware. 32 are reserved by Intel, and are [exceptions](https://wiki.osdev.org/Exceptions) that are raised by the code. The remaining are raised by the [PIC](https://wiki.osdev.org/8259_PIC).
+The [GDT](https://wiki.osdev.org/Global_Descriptor_Table) provides information on which parts of the RAM can be read, written, and executed, the [TSS](https://wiki.osdev.org/Task_State_Segment), and the [LDT](https://wiki.osdev.org/Local_Descriptor_Table). The [LDT](https://wiki.osdev.org/Local_Descriptor_Table) provides information on what parts of memory can be accessed by each. The [TSS](https://wiki.osdev.org/Task_State_Segment) provides information on switching tasks. AleemOS will have two different tasks, the first is the kernel which has the highest privilege level. The second task is the userland task, which is a very limited task with little access to the RAM, [input/output (IO) Ports](https://wiki.osdev.org/I/O_Ports), and must use [system calls](https://wiki.osdev.org/System_Calls) to access video memory, the disk, and other important locations. The boot loader also remaps the [Programable Interrupt Controller (PIC)](https://wiki.osdev.org/8259_PIC) to different [interrupt](https://wiki.osdev.org/Interrupts) vectors. There are 48 [interrupts](https://wiki.osdev.org/Interrupts) used by the hardware. 32 are reserved by Intel, and are [exceptions](https://wiki.osdev.org/Exceptions) that are raised by the code. The remaining are raised by the [PIC](https://wiki.osdev.org/8259_PIC). Lastly, the bootloader will also set up [paging](https://wiki.osdev.org/Paging), and defines 4MiB of addresses for the [Memory Management Unit](https://wiki.osdev.org/Memory_Management_Unit)
 
 Each entry in the [IDT](https://wiki.osdev.org/Interrupt_Descriptor_Table) is an [interrupt gate](https://wiki.osdev.org/Interrupt_Descriptor_Table#Gate_Types), and corresponds to an [Interrupt Service Routine (ISR)](https://wiki.osdev.org/Interrupt_Service_Routines), most which just suspend to program, but some have different behaviors.
 
@@ -70,6 +67,10 @@ Just like the boot code, the kernel code has it's own directory, [/kernel](https
 All other files in the kernel directory have implementations (or declarations) of useful methods for the kernel to use. These files are:
 * [kernel/basicio.h](https://github.com/mebrahimaleem/AleemOS/blob/main/kernel/basicio.h)
 * [kernel/basicio.c](https://github.com/mebrahimaleem/AleemOS/blob/main/kernel/basicio.c)
+* [kernel/memory.h](https://github.com/mebrahimaleem/AleemOS/blob/main/kernel/memory.h)
+* [kernel/memory.c](https://github.com/mebrahimaleem/AleemOS/blob/main/kernel/memory.c)
+* [kernel/portio.h](https://github.com/mebrahimaleem/AleemOS/blob/main/kernel/portio.h)
+* [kernel/portio.c](https://github.com/mebrahimaleem/AleemOS/blob/main/kernel/portio.c)
 
 The rest of the kernel code is still in development.
 
@@ -82,6 +83,11 @@ This file is still in development.
 ### [kernel/basicio.h](https://github.com/mebrahimaleem/AleemOS/blob/main/kernel/basicio.h) & [kernel/basicio.c](https://github.com/mebrahimaleem/AleemOS/blob/main/kernel/basicio.c)
 These two files have implementations for basic IO interactions with the [VGA](https://wiki.osdev.org/VGA_Hardware).
 
+### [kernel/memory.h](https://github.com/mebrahimaleem/AleemOS/blob/main/kernel/memory.h) & [kernel/memory.c](https://github.com/mebrahimaleem/AleemOS/blob/main/kernel/memory.c)
+These two files have implementations for basic memory interactions allocation.
+
+### [kernel/portio.h](https://github.com/mebrahimaleem/AleemOS/blob/main/kernel/portio.h) & [kernel/portio.c](https://github.com/mebrahimaleem/AleemOS/blob/main/kernel/portio.c)
+These two files have implementations for basic IO interactions with the [hardware IO ports](https://wiki.osdev.org/I/O_Ports).
 
 ## Driver Code
 
