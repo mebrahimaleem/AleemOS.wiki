@@ -71,6 +71,8 @@ All other files in the kernel directory have implementations (or declarations) o
 * [kernel/memory.c](https://github.com/mebrahimaleem/AleemOS/blob/main/kernel/memory.c)
 * [kernel/portio.h](https://github.com/mebrahimaleem/AleemOS/blob/main/kernel/portio.h)
 * [kernel/portio.c](https://github.com/mebrahimaleem/AleemOS/blob/main/kernel/portio.c)
+* [kernel/utils.h](https://github.com/mebrahimaleem/AleemOS/blob/main/kernel/utils.h)
+* [kernel/utils.c](https://github.com/mebrahimaleem/AleemOS/blob/main/kernel/utils.c)
 
 The rest of the kernel code is still in development.
 
@@ -88,6 +90,9 @@ These two files have implementations for basic memory interactions allocation.
 
 ### [kernel/portio.h](https://github.com/mebrahimaleem/AleemOS/blob/main/kernel/portio.h) & [kernel/portio.c](https://github.com/mebrahimaleem/AleemOS/blob/main/kernel/portio.c)
 These two files have implementations for basic IO interactions with the [hardware IO ports](https://wiki.osdev.org/I/O_Ports).
+
+### [kernel/utils.h](https://github.com/mebrahimaleem/AleemOS/blob/main/kernel/utils.h) & [kernel/utils.c](https://github.com/mebrahimaleem/AleemOS/blob/main/kernel/utils.c)
+This two files have implementations for miscellaneous utility functions such as string manipulation and timing functions.
 
 ## Driver Code
 
