@@ -96,4 +96,10 @@ This two files have implementations for miscellaneous utility functions such as 
 
 ## Driver Code
 
-The driver code is still in development.
+All driver code is the the [/drivers](https://github.com/mebrahimaleem/AleemOS/tree/main/drivers) directory. Driver code provides implementations for the kernel to interact with the hardware. This includes floppy disk access, USB access, keyboard access, and other hardware devices. Below is a list of all current drivers.
+
+* [Keyboard Driver](https://github.com/mebrahimaleem/AleemOS/wiki/Code-Explanation/_edit#keyboard-driver)
+
+### Keyboard Driver
+
+The keyboard driver code is in [kbd.c](https://github.com/mebrahimaleem/AleemOS/blob/main/drivers/kbd.c) and [kbd.h](https://github.com/mebrahimaleem/AleemOS/blob/main/drivers/kbd.h). The keyboard driver provides a way for the kernel to read input from a [PS/2 keyboard](https://wiki.osdev.org/PS/2_Keyboard) and convert keyboard scan codes into a more common encoding, [Ascii](https://en.wikipedia.org/wiki/ASCII). 
