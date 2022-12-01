@@ -1,0 +1,21 @@
+# AleemOS Wiki
+
+## List of Acronyms
+
+* APIC - Advanced Programable Interupt Controller
+* APCI - Advanced Configuration and Power Interface
+* BPB - BIOS Parameter Block
+* ELF - Executable and Linking Format
+* FAT - File Allocation Table
+* GDT - Global Descriptor Table
+* IDT - Interrupt Descriptor Table
+* LDT - Local Desscriptor Table
+* MBR - Master Boot Records
+* OS - Operating System
+* PD - Page Directory
+* PT - Page Table
+* PCI - Peripheral Component Interconnect
+* PIC - Programable Interupt Controller
+* PIT - Programable Interupt Timer
+* TSS - Task Segment State
+* VBR - Volume Boot Records
