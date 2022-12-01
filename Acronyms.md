@@ -7,6 +7,7 @@
 * APIC - Advanced Programable Interupt Controller
 * APCI - Advanced Configuration and Power Interface
 * BIOS - Basic Input/Output System
+* CMOS - Complementary Metal–Oxide–Semiconductor
 * BPB - BIOS Parameter Block
 * ELF - Executable and Linking Format
 * FAT - File Allocation Table
@@ -20,6 +21,7 @@
 * PCI - Peripheral Component Interconnect
 * PIC - Programable Interupt Controller
 * PIT - Programable Interupt Timer
+* RTC - Real Time Clock
 * TSS - Task Segment State
 * VBR - Volume Boot Records
 * VGA - Video Graphics Array
