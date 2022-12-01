@@ -7,12 +7,13 @@
 * APIC - Advanced Programable Interupt Controller
 * APCI - Advanced Configuration and Power Interface
 * BIOS - Basic Input/Output System
-* CMOS - Complementary Metal–Oxide–Semiconductor
 * BPB - BIOS Parameter Block
+* CMOS - Complementary Metal–Oxide–Semiconductor
 * ELF - Executable and Linking Format
 * FAT - File Allocation Table
 * GDT - Global Descriptor Table
 * IDT - Interrupt Descriptor Table
+* KBD - Keyboard
 * LDT - Local Desscriptor Table
 * MBR - Master Boot Records
 * OS - Operating System
