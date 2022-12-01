@@ -23,5 +23,6 @@
 * PIT - Programable Interupt Timer
 * RTC - Real Time Clock
 * TSS - Task Segment State
+* UI - User Interface
 * VBR - Volume Boot Records
 * VGA - Video Graphics Array
