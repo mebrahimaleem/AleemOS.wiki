@@ -6,6 +6,7 @@
 
 * APIC - Advanced Programable Interupt Controller
 * APCI - Advanced Configuration and Power Interface
+* ATA - Advanced Technology Attachment
 * BIOS - Basic Input/Output System
 * BPB - BIOS Parameter Block
 * CMOS - Complementary Metal–Oxide–Semiconductor
@@ -23,6 +24,7 @@
 * PIC - Programable Interupt Controller
 * PIT - Programable Interupt Timer
 * RTC - Real Time Clock
+* SATA - Serial Advanced Technology Attachment
 * TSS - Task Segment State
 * UI - User Interface
 * VBR - Volume Boot Records
