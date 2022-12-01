@@ -4,6 +4,7 @@
 
 * APIC - Advanced Programable Interupt Controller
 * APCI - Advanced Configuration and Power Interface
+* BIOS - Basic Input/Output System
 * BPB - BIOS Parameter Block
 * ELF - Executable and Linking Format
 * FAT - File Allocation Table
