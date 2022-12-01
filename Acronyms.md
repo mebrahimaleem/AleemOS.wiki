@@ -22,3 +22,4 @@
 * PIT - Programable Interupt Timer
 * TSS - Task Segment State
 * VBR - Volume Boot Records
+* VGA - Video Graphics Array
