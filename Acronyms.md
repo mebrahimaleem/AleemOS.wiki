@@ -1,8 +1,8 @@
-# AleemOS Wiki
+# Acronyms & Abrreviations
 
 ##### [Back to Home](https://github.com/mebrahimaleem/AleemOS/wiki)
 
-## List of Acronyms
+## List of Acronyms & Abbreviations
 
 * APIC - Advanced Programable Interupt Controller
 * APCI - Advanced Configuration and Power Interface
