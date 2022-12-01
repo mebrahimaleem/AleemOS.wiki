@@ -50,7 +50,7 @@ The code in this file is meant to enter [protected mode (PM)](https://wiki.osdev
 * [The Interrupt Descriptor Table (IDT)](https://wiki.osdev.org/Interrupt_Descriptor_Table)
 * [The Page Directory & Page Table (PD & PT)](https://wiki.osdev.org/Page_Tables)
 
-The [GDT](https://wiki.osdev.org/Global_Descriptor_Table) provides information on which parts of the RAM can be read, written, and executed, the [TSS](https://wiki.osdev.org/Task_State_Segment), and the [LDT](https://wiki.osdev.org/Local_Descriptor_Table). The [LDT](https://wiki.osdev.org/Local_Descriptor_Table) provides information on what parts of memory can be accessed by each. The [TSS](https://wiki.osdev.org/Task_State_Segment) provides information on switching tasks. AleemOS will have two different tasks, the first is the kernel which has the highest privilege level. The second task is the userland task, which is a very limited task with little access to the RAM, [input/output (IO) Ports](https://wiki.osdev.org/I/O_Ports), and must use [system calls](https://wiki.osdev.org/System_Calls) to access video memory, the disk, and other important locations. The boot loader also remaps the [Programable Interrupt Controller (PIC)](https://wiki.osdev.org/8259_PIC) to different [interrupt](https://wiki.osdev.org/Interrupts) vectors. There are 48 [interrupts](https://wiki.osdev.org/Interrupts) used by the hardware. 32 are reserved by Intel, and are [exceptions](https://wiki.osdev.org/Exceptions) that are raised by the code. The remaining are raised by the [PIC](https://wiki.osdev.org/8259_PIC). Lastly, the bootloader will also set up [paging](https://wiki.osdev.org/Paging), and defines 4MiB of addresses for the [Memory Management Unit](https://wiki.osdev.org/Memory_Management_Unit)
+The [GDT](https://wiki.osdev.org/Global_Descriptor_Table) provides information on which parts of the RAM can be read, written, and executed, the [TSS](https://wiki.osdev.org/Task_State_Segment), and the [LDT](https://wiki.osdev.org/Local_Descriptor_Table). The [LDT](https://wiki.osdev.org/Local_Descriptor_Table) provides information on what parts of memory can be accessed by each. The [TSS](https://wiki.osdev.org/Task_State_Segment) provides information on tasks. The boot loader also remaps the [Programable Interrupt Controller (PIC)](https://wiki.osdev.org/8259_PIC) to different [interrupt](https://wiki.osdev.org/Interrupts) vectors. There are 48 [interrupts](https://wiki.osdev.org/Interrupts) used by the hardware. 32 are reserved by Intel, and are [exceptions](https://wiki.osdev.org/Exceptions) that are raised by the code. The remaining are raised by the [PIC](https://wiki.osdev.org/8259_PIC). Lastly, the bootloader will also set up [paging](https://wiki.osdev.org/Paging), and defines 4MiB of addresses for the [Memory Management Unit](https://wiki.osdev.org/Memory_Management_Unit). Most of the system data structures will be redefined by the kernel, and some will remain unised (such as the LDT). The bootloader only sets these up to provide the most flexibility for the kernel.
 
 Each entry in the [IDT](https://wiki.osdev.org/Interrupt_Descriptor_Table) is an [interrupt gate](https://wiki.osdev.org/Interrupt_Descriptor_Table#Gate_Types), and corresponds to an [Interrupt Service Routine (ISR)](https://wiki.osdev.org/Interrupt_Service_Routines), most which just suspend to program, but some have different behaviors.
 
@@ -64,42 +64,32 @@ Just like the boot code, the kernel code has it's own directory, [/kernel](https
 1. [kernel/kentry.asm](https://github.com/mebrahimaleem/AleemOS/blob/main/kernel/kentry.asm)
 2. [kernel/kernel.c](https://github.com/mebrahimaleem/AleemOS/blob/main/kernel/kernel.c)
 
-All other files in the kernel directory have implementations (or declarations) of useful methods for the kernel to use. These files are:
-* [kernel/basicio.h](https://github.com/mebrahimaleem/AleemOS/blob/main/kernel/basicio.h)
-* [kernel/basicio.c](https://github.com/mebrahimaleem/AleemOS/blob/main/kernel/basicio.c)
-* [kernel/memory.h](https://github.com/mebrahimaleem/AleemOS/blob/main/kernel/memory.h)
-* [kernel/memory.c](https://github.com/mebrahimaleem/AleemOS/blob/main/kernel/memory.c)
-* [kernel/portio.h](https://github.com/mebrahimaleem/AleemOS/blob/main/kernel/portio.h)
-* [kernel/portio.c](https://github.com/mebrahimaleem/AleemOS/blob/main/kernel/portio.c)
-* [kernel/utils.h](https://github.com/mebrahimaleem/AleemOS/blob/main/kernel/utils.h)
-* [kernel/utils.c](https://github.com/mebrahimaleem/AleemOS/blob/main/kernel/utils.c)
+All other files in the kernel directory have implementations (or declarations) of useful methods for the kernel to use. These files, along with breifs descriptions, are:
+* [kernel/basicio.h](https://github.com/mebrahimaleem/AleemOS/blob/main/kernel/basicio.h) - Provides an interface for interacting with IO ports
+* [kernel/basicio.c](https://github.com/mebrahimaleem/AleemOS/blob/main/kernel/basicio.c) - Provides an interface for interacting with IO ports
+* [kernel/memory.h](https://github.com/mebrahimaleem/AleemOS/blob/main/kernel/memory.h) - Provides a more abstract way for linear memory management
+* [kernel/memory.c](https://github.com/mebrahimaleem/AleemOS/blob/main/kernel/memory.c) - Provides a more abstract way for linear memory management
+* [kernel/portio.h](https://github.com/mebrahimaleem/AleemOS/blob/main/kernel/portio.h) - Provides an interface for hardware IO interactions
+* [kernel/portio.c](https://github.com/mebrahimaleem/AleemOS/blob/main/kernel/portio.c) - Provides an interface for hardware IO interactions
+* [kernel/utils.h](https://github.com/mebrahimaleem/AleemOS/blob/main/kernel/utils.h) - Provides mascalanious utilities like string manipulation
+* [kernel/utils.c](https://github.com/mebrahimaleem/AleemOS/blob/main/kernel/utils.c) - Provides miscalanious utilities like string manipulation
+* [kernel/ELFparse.c](https://github.com/mebrahimaleem/AleemOS/blob/main/kernel/ELFparse.c) - Allows loading ELF files
+* [kernel/ELFparse.h](https://github.com/mebrahimaleem/AleemOS/blob/main/kernel/ELFparse.h) - Allows loading ELF files
+* [kernel/process.c](https://github.com/mebrahimaleem/AleemOS/blob/main/kernel/process.c) - Allows keeping track of processes
+* [kernel/process.h](https://github.com/mebrahimaleem/AleemOS/blob/main/kernel/process.h) - Allows keeping track of processes
 
-The rest of the kernel code is still in development.
+### kentry.asm
+ 
+This file acts as the entry point for the kernel, and prepares to enter the kernel. This file also includes the assembly defined data structures that will be used by the kernel.
 
-### [kentry.asm](https://github.com/mebrahimaleem/AleemOS/blob/main/kernel/kentry.asm)
-This is the entry point for the kernel. This file is written in assembly, and saves important information passed by the bootloader into variables. Finally, [kentry.asm](https://github.com/mebrahimaleem/AleemOS/blob/main/kernel/kentry.asm) jumps to the kernel(void) function in kernel.c.
+### kernel.c and kernel.h
 
-### [kernel.c](https://github.com/mebrahimaleem/AleemOS/blob/main/kernel/kernel.c)
-This file is still in development.
-
-### [kernel/basicio.h](https://github.com/mebrahimaleem/AleemOS/blob/main/kernel/basicio.h) & [kernel/basicio.c](https://github.com/mebrahimaleem/AleemOS/blob/main/kernel/basicio.c)
-These two files have implementations for basic IO interactions with the [VGA](https://wiki.osdev.org/VGA_Hardware).
-
-### [kernel/memory.h](https://github.com/mebrahimaleem/AleemOS/blob/main/kernel/memory.h) & [kernel/memory.c](https://github.com/mebrahimaleem/AleemOS/blob/main/kernel/memory.c)
-These two files have implementations for basic memory interactions allocation.
-
-### [kernel/portio.h](https://github.com/mebrahimaleem/AleemOS/blob/main/kernel/portio.h) & [kernel/portio.c](https://github.com/mebrahimaleem/AleemOS/blob/main/kernel/portio.c)
-These two files have implementations for basic IO interactions with the [hardware IO ports](https://wiki.osdev.org/I/O_Ports).
-
-### [kernel/utils.h](https://github.com/mebrahimaleem/AleemOS/blob/main/kernel/utils.h) & [kernel/utils.c](https://github.com/mebrahimaleem/AleemOS/blob/main/kernel/utils.c)
-This two files have implementations for miscellaneous utility functions such as string manipulation and timing functions.
+These two files are responsible for starting the default application, and providing the applications an interface with the hardware and system calls. The kernel includes a process manager, which handles hardware interrupts, and a system call manager, which handles user interupts. This is the core of the operating system. The kernel design is monolithic, meaning that the entire module is one big binary. To make the code easier to read and faster to compile, the code has been spread out to multiple different files, with implementations for different jobs of the kernel. The driver code acts as a support for the kernel to interact with advanced hardware, such as the keyboard and memory devices. The kernel provides many usefull system to the userland code, such as:
+* [The System Clock](https://github.com/mebrahimaleem/AleemOS/wiki/System-Clock)
+* [Keyboard Access](https://github.com/mebrahimaleem/AleemOS/wiki/Keyboard-Access)
 
 ## Driver Code
 
-All driver code is the the [/drivers](https://github.com/mebrahimaleem/AleemOS/tree/main/drivers) directory. Driver code provides implementations for the kernel to interact with the hardware. This includes floppy disk access, USB access, keyboard access, and other hardware devices. Below is a list of all current drivers.
+All driver code is the the [/drivers](https://github.com/mebrahimaleem/AleemOS/tree/main/drivers) directory. Driver code provides implementations for the kernel to interact with the hardware. This includes floppy disk access, USB access, keyboard access, and other hardware devices. Below is a list of all current drivers, along with a breif description of their purpose.
 
-* [Keyboard Driver](https://github.com/mebrahimaleem/AleemOS/wiki/Code-Explanation/_edit#keyboard-driver)
-
-### Keyboard Driver
-
-The keyboard driver code is in [kbd.c](https://github.com/mebrahimaleem/AleemOS/blob/main/drivers/kbd.c) and [kbd.h](https://github.com/mebrahimaleem/AleemOS/blob/main/drivers/kbd.h). The keyboard driver provides a way for the kernel to read input from a [PS/2 keyboard](https://wiki.osdev.org/PS/2_Keyboard) and convert keyboard scan codes into a more common encoding, [Ascii](https://en.wikipedia.org/wiki/ASCII). 
+* Keyboard Driver - Allows translating keyboard scancodes into simpler 16bit scancodes and ascii scancodes.
