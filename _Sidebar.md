@@ -6,3 +6,4 @@
 ## [Code Explanation](https://github.com/mebrahimaleem/AleemOS/wiki/Code-Explanation)
 * ### [The Makefile](https://github.com/mebrahimaleem/AleemOS/wiki/Makefile)
 * ### [The System Clock](https://github.com/mebrahimaleem/AleemOS/wiki/System-Clock)
+* ### [Keyboard Access](https://github.com/mebrahimaleem/AleemOS/wiki/Keyboard-Access)
