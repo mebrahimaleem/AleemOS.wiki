@@ -24,9 +24,10 @@ The OS can be built using the [Makefile](https://wiki.osdev.org/Makefile)'s reci
 
 > The makefile will use loop device 15 by default for creating the disk image. If loop device 15 is not available on your system you will need to edit the makefile to use a different loop device.
 
-You can run the OS by:
-* Copying build/os.img to a floppy or USB flash drive and configuring your device's BIOS to boot from another drive
-* Running build/os.img in a hardware emulator (such as [Bochs](https://bochs.sourceforge.io/))
-* [Creating a .cue file](https://videoconverter.wondershare.com/cue-converter/what-is-cue-file.html#:~:text=Step%201%3A%20Create%20a%20CUE,then%20set%20the%20file's%20extension%20.) and running it in a hardware emulator (such as [VirtualBox](https://www.virtualbox.org/))
+The OS is meant to be ran from a USB Mass Storage Device (or other similar emulation)
+
+To run the OS in Qemu, use the command `qemu-system-i386 -drive if=none,id=stick,format=raw,file=path/to/build/os.img -device nec-usb-xhci,id=xhci -device usb-storage,bus=xhci.0,drive=stick`
+
+To create a live bootable USB, use the command `sudo dd if=path/to/build/os.img of=path/to/device`
 
 > Some other virtual machines need your OS in a different format (such as .bin). Please reference your virtual machine's instructions for running flat binary OSs if none of the previous methods worked.
