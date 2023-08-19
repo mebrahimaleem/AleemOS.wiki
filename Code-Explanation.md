@@ -15,12 +15,9 @@ There is a seperate page for [application code](https://github.com/mebrahimaleem
 
 ## Boot Code
 
-All code relating to the bootloader is located in the [boot directory](https://github.com/mebrahimaleem/AleemOS/tree/main/boot). The recommended order for reading the files is:
-1. [boot/MBR.asm](https://github.com/mebrahimaleem/AleemOS/blob/main/boot/MBR.asm)
-2. [boot/VBR.asm](https://github.com/mebrahimaleem/AleemOS/blob/main/boot/VBR.asm)
-3. [boot/boot.asm](https://github.com/mebrahimaleem/AleemOS/blob/main/boot/boot.asm)
+All code relating to the bootloader is located in the [boot directory](https://github.com/mebrahimaleem/AleemOS/tree/main/src/boot).
 
-The boot code is the entry point of the operating system. The first file that is executed is boot/MBR.asm. This file is the [Master Boot Records](https://wiki.osdev.org/MBR_(x86)) (MBR) of the operating system. The MBR will relocate itself to 0x0600 in the Random Access Memory (RAM) and loads the [Volume Boot Records](https://wiki.osdev.org/Volume_Boot_Record) (VBR). The VBR is located in boot/VBR.asm and contains the operating system's [BIOS Parameter Block ](https://wiki.osdev.org/FAT#BPB_.28BIOS_Parameter_Block.29) (BPB) along with code to read the remaining bootloader from the filesystem.
+The boot code is the entry point of the operating system. The first file that is executed is src/boot/MBR.asm. This file is the [Master Boot Records](https://wiki.osdev.org/MBR_(x86)) (MBR) of the operating system. The MBR will relocate itself to 0x0600 in the Random Access Memory (RAM) and loads the [Volume Boot Records](https://wiki.osdev.org/Volume_Boot_Record) (VBR). The VBR is located in src/boot/VBR.asm and contains the operating system's [BIOS Parameter Block ](https://wiki.osdev.org/FAT#BPB_.28BIOS_Parameter_Block.29) (BPB) along with code to read the remaining bootloader from the filesystem.
 
 ### [MBR](https://wiki.osdev.org/MBR_(x86))
 
@@ -43,7 +40,7 @@ The [VBR](https://wiki.osdev.org/Volume_Boot_Record) contains the BPB which spec
 
 The [VBR](https://wiki.osdev.org/Volume_Boot_Record) searches the filesystem for a file names BOOT.BIN and copies it to the RAM at address 0xAC00. The VBR finally jumps to the remaining boot code, which will load the kernel.
 
-### [Boot.asm](https://github.com/mebrahimaleem/AleemOS/blob/main/boot/boot.asm)
+### [Boot.asm](https://github.com/mebrahimaleem/AleemOS/blob/main/src/boot/boot.asm)
 
 The code in this file is meant to enter [protected mode (PM)](https://wiki.osdev.org/Protected_Mode) and load the kernel. The kernel is loaded by using the FAT12 filesystem reader implemented in the [VBR](https://wiki.osdev.org/Volume_Boot_Record). Most of the code is spent preparing to enter [protected mode](https://wiki.osdev.org/Protected_Mode), and creating important system data-structures. These data-structures include:
 * [The Global Descriptor Table (GDT)](https://wiki.osdev.org/Global_Descriptor_Table)
@@ -58,25 +55,9 @@ Each entry in the [IDT](https://wiki.osdev.org/Interrupt_Descriptor_Table) is an
 
 Once all the system data-structures are set up, and the program enters PM by loading the system tables and setting the segment registers, the boot code passes control over to the kernel.
 
-## [Kernel Code](https://github.com/mebrahimaleem/AleemOS/tree/main/kernel)
+## [Kernel Code](https://github.com/mebrahimaleem/AleemOS/tree/main/src/kernel)
 
-Just like the boot code, the kernel code has it's own directory, [/kernel](https://github.com/mebrahimaleem/AleemOS/tree/main/kernel), and is broken into many different program files. The recommended order for reading the files is:
-1. [kernel/kentry.asm](https://github.com/mebrahimaleem/AleemOS/blob/main/kernel/kentry.asm)
-2. [kernel/kernel.c](https://github.com/mebrahimaleem/AleemOS/blob/main/kernel/kernel.c)
-
-All other files in the kernel directory have implementations (or declarations) of useful methods for the kernel to use. These files, along with breifs descriptions, are:
-* [kernel/basicio.h](https://github.com/mebrahimaleem/AleemOS/blob/main/kernel/basicio.h) - Provides an interface for interacting with IO ports
-* [kernel/basicio.c](https://github.com/mebrahimaleem/AleemOS/blob/main/kernel/basicio.c) - Provides an interface for interacting with IO ports
-* [kernel/memory.h](https://github.com/mebrahimaleem/AleemOS/blob/main/kernel/memory.h) - Provides a more abstract way for linear memory management
-* [kernel/memory.c](https://github.com/mebrahimaleem/AleemOS/blob/main/kernel/memory.c) - Provides a more abstract way for linear memory management
-* [kernel/portio.h](https://github.com/mebrahimaleem/AleemOS/blob/main/kernel/portio.h) - Provides an interface for hardware IO interactions
-* [kernel/portio.c](https://github.com/mebrahimaleem/AleemOS/blob/main/kernel/portio.c) - Provides an interface for hardware IO interactions
-* [kernel/utils.h](https://github.com/mebrahimaleem/AleemOS/blob/main/kernel/utils.h) - Provides mascalanious utilities like string manipulation
-* [kernel/utils.c](https://github.com/mebrahimaleem/AleemOS/blob/main/kernel/utils.c) - Provides miscalanious utilities like string manipulation
-* [kernel/ELFparse.c](https://github.com/mebrahimaleem/AleemOS/blob/main/kernel/ELFparse.c) - Allows loading ELF files
-* [kernel/ELFparse.h](https://github.com/mebrahimaleem/AleemOS/blob/main/kernel/ELFparse.h) - Allows loading ELF files
-* [kernel/process.c](https://github.com/mebrahimaleem/AleemOS/blob/main/kernel/process.c) - Allows keeping track of processes
-* [kernel/process.h](https://github.com/mebrahimaleem/AleemOS/blob/main/kernel/process.h) - Allows keeping track of processes
+Just like the boot code, the kernel code has it's own directory, [/kernel](https://github.com/mebrahimaleem/AleemOS/tree/main/src/kernel), and is broken into many different program files.
 
 ### kentry.asm
  
@@ -90,6 +71,8 @@ These two files are responsible for starting the default application, and provid
 
 ## Driver Code
 
-All driver code is the the [/drivers](https://github.com/mebrahimaleem/AleemOS/tree/main/drivers) directory. Driver code provides implementations for the kernel to interact with the hardware. This includes floppy disk access, USB access, keyboard access, and other hardware devices. Below is a list of all current drivers, along with a breif description of their purposes.
+All driver code is the the [/drivers](https://github.com/mebrahimaleem/AleemOS/tree/main/src/drivers) directory. Driver code provides implementations for the kernel to interact with the hardware. This includes floppy disk access, USB access, keyboard access, and other hardware devices. Below is a list of all current drivers, along with a breif description of their purposes.
 
 * Keyboard Driver - Allows translating keyboard scancodes into simpler 16bit scancodes and ascii scancodes.
+* PCI Driver - Allows enumerating the PCI busses and finding devices and functions
+* XHCI Driver - Allows interacting with XHCI USB Hosts
